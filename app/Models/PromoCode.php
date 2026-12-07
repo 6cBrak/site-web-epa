@@ -42,7 +42,7 @@ class PromoCode extends Model
             return false;
         }
 
-        if ($this->valid_until && $this->valid_until->isPast()) {
+        if ($this->valid_until && $this->valid_until->copy()->endOfDay()->isPast()) {
             return false;
         }
 

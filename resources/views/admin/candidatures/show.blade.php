@@ -37,7 +37,7 @@
 
             @if ($candidature->cv_path)
                 <div>
-                    <a href="{{ asset('storage/'.$candidature->cv_path) }}" target="_blank"
+                    <a href="{{ route('admin.candidatures.cv', $candidature) }}"
                        class="inline-flex items-center text-sm text-epa-blue hover:underline">
                         📎 Télécharger le CV
                     </a>

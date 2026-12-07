@@ -35,9 +35,9 @@
             @forelse ($formations as $formation)
                 <a href="{{ route('formations.show', $formation) }}"
                    class="group block rounded-xl border border-gray-100 shadow-sm hover:shadow-lg transition overflow-hidden">
-                    <div class="h-36 bg-gray-100 flex items-center justify-center overflow-hidden">
+                    <div class="aspect-square bg-gray-100 flex items-center justify-center overflow-hidden">
                         @if ($formation->image)
-                            <img src="{{ asset('storage/'.$formation->image) }}" alt="{{ $formation->title }}" class="w-full h-full object-cover" loading="lazy">
+                            <img src="{{ asset('storage/'.$formation->image) }}" alt="{{ $formation->title }}" class="w-full h-full object-contain" loading="lazy">
                         @else
                             <span class="w-3 h-3 rounded-full" style="background-color: {{ $formation->programme->color ?? '#EE0916' }}"></span>
                         @endif

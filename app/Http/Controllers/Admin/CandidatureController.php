@@ -9,7 +9,10 @@ use App\Models\Formation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CandidatureController extends Controller
 {
@@ -52,6 +55,18 @@ class CandidatureController extends Controller
         return view('admin.candidatures.show', ['candidature' => $candidature]);
     }
 
+    public function cv(Candidature $candidature): StreamedResponse
+    {
+        $disk = Storage::disk('local');
+
+        abort_unless($candidature->cv_path && $disk->exists($candidature->cv_path), 404);
+
+        $name = 'CV-'.Str::slug($candidature->last_name.' '.$candidature->first_name)
+            .'.'.pathinfo($candidature->cv_path, PATHINFO_EXTENSION);
+
+        return $disk->download($candidature->cv_path, $name);
+    }
+
     public function update(Request $request, Candidature $candidature): RedirectResponse
     {
         $data = $request->validate([
@@ -65,6 +80,10 @@ class CandidatureController extends Controller
 
     public function destroy(Candidature $candidature): RedirectResponse
     {
+        if ($candidature->cv_path) {
+            Storage::disk('local')->delete($candidature->cv_path);
+        }
+
         $candidature->delete();
 
         return redirect()->route('admin.candidatures.index')->with('status', 'Candidature supprimée.');

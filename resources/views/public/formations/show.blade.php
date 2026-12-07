@@ -48,7 +48,7 @@
         @endif
 
         @if ($formation->image)
-            <img src="{{ asset('storage/'.$formation->image) }}" alt="{{ $formation->title }}" class="w-full h-72 object-cover rounded-xl mb-10">
+            <img src="{{ asset('storage/'.$formation->image) }}" alt="{{ $formation->title }}" class="block w-full max-w-xl h-auto mx-auto rounded-xl mb-10">
         @endif
 
         <div class="grid md:grid-cols-3 gap-10">
@@ -77,7 +77,7 @@
                 @if ($formation->prerequisites)
                     <div>
                         <h2 class="font-semibold mb-2">Prérequis</h2>
-                        <p class="text-gray-600 text-sm leading-relaxed">{{ $formation->prerequisites }}</p>
+                        <p class="text-gray-600 text-sm leading-relaxed whitespace-pre-line">{{ $formation->prerequisites }}</p>
                     </div>
                 @endif
 
@@ -97,7 +97,7 @@
                                         </div>
                                     </div>
                                     <span class="text-xs font-medium text-epa-red shrink-0" data-countdown="{{ $session->start_date->toDateString() }}">
-                                        {{ $session->start_date->isFuture() ? 'Dans '.now()->diffInDays($session->start_date).' jour(s)' : 'En cours' }}
+                                        {{ $session->start_date->isFuture() ? 'Dans '.(int) today()->diffInDays($session->start_date).' jour(s)' : 'En cours' }}
                                     </span>
                                 </div>
                             @endforeach

@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\FormationSessionController;
 use App\Http\Controllers\Admin\HeroSlideController;
 use App\Http\Controllers\Admin\PartenaireController;
 use App\Http\Controllers\Admin\ProgrammeController;
+use App\Http\Controllers\Admin\PromoCodeController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\ActualitePublicController;
@@ -65,7 +66,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::resource('formation-sessions', FormationSessionController::class)->except('show');
 
     Route::get('candidatures/export', [AdminCandidatureController::class, 'export'])->name('candidatures.export');
+    Route::get('candidatures/{candidature}/cv', [AdminCandidatureController::class, 'cv'])->name('candidatures.cv');
     Route::resource('candidatures', AdminCandidatureController::class)->only(['index', 'show', 'update', 'destroy']);
+
+    Route::resource('promo-codes', PromoCodeController::class)->except('show');
 
     Route::resource('assistant-leads', AssistantLeadController::class)->only(['index', 'show', 'update', 'destroy']);
     Route::resource('assistant-conversations', AssistantConversationController::class)->only(['index', 'show', 'destroy']);

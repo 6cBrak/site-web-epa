@@ -74,7 +74,7 @@ class CandidatureController extends Controller
         unset($data['promo_code']);
 
         if ($request->hasFile('cv')) {
-            $data['cv_path'] = $request->file('cv')->store('cv', 'public');
+            $data['cv_path'] = $request->file('cv')->store('cv', 'local');
         }
 
         $data['status'] = 'nouvelle';

@@ -21,7 +21,7 @@ class PageController extends Controller
     {
         return view('public.home', [
             'heroSlides' => HeroSlide::where('active', true)->orderBy('order')->get(),
-            'programmes' => Programme::where('active', true)->orderBy('order')->withCount('formations')->get(),
+            'programmes' => Programme::where('active', true)->orderBy('order')->withCount(['formations' => fn ($q) => $q->where('published', true)])->get(),
             'keyStats' => KeyStat::orderBy('order')->get(),
             'antennes' => Antenne::where('active', true)->orderBy('name')->get(),
             'actualites' => Actualite::whereNotNull('published_at')
